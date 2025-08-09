@@ -12,7 +12,6 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  String? _logoPath;
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
@@ -39,19 +38,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   @override
-  void initState() {
-    super.initState();
-    _loadLogoPath();
-  }
-
-  Future<void> _loadLogoPath() async {
-    SharedPreferences prefs = await SharedPreferences.getInstance();
-    setState(() {
-      _logoPath = prefs.getString('logo_path');
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
@@ -59,7 +45,9 @@ class _LoginPageState extends State<LoginPage> {
           padding: const EdgeInsets.all(32),
           child: Card(
             elevation: 8,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(24),
+            ),
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Form(
@@ -67,19 +55,24 @@ class _LoginPageState extends State<LoginPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (_logoPath != null && _logoPath!.isNotEmpty)
+                    if (widget.logoPath != null && widget.logoPath!.isNotEmpty)
                       Padding(
                         padding: const EdgeInsets.only(bottom: 16),
                         child: Image.file(
-                          File(_logoPath!),
+                          File(widget.logoPath!),
                           width: 80,
                           height: 80,
                           fit: BoxFit.contain,
-                          errorBuilder: (context, error, stackTrace) => const Icon(Icons.store, size: 80, color: Colors.grey),
+                          errorBuilder: (context, error, stackTrace) =>
+                              const Icon(
+                                Icons.store,
+                                size: 80,
+                                color: Colors.grey,
+                              ),
                         ),
                       ),
                     const Text(
-                      'Silahkan Login',
+                      'Login Ayya Skincare',
                       style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.bold,
@@ -94,7 +87,9 @@ class _LoginPageState extends State<LoginPage> {
                         prefixIcon: Icon(Icons.person),
                         border: OutlineInputBorder(),
                       ),
-                      validator: (v) => v == null || v.isEmpty ? 'Username wajib diisi' : null,
+                      validator: (v) => v == null || v.isEmpty
+                          ? 'Username wajib diisi'
+                          : null,
                     ),
                     const SizedBox(height: 16),
                     TextFormField(
@@ -105,11 +100,15 @@ class _LoginPageState extends State<LoginPage> {
                         prefixIcon: const Icon(Icons.lock),
                         border: const OutlineInputBorder(),
                         suffixIcon: IconButton(
-                          icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
+                          icon: Icon(
+                            _obscure ? Icons.visibility : Icons.visibility_off,
+                          ),
                           onPressed: () => setState(() => _obscure = !_obscure),
                         ),
                       ),
-                      validator: (v) => v == null || v.isEmpty ? 'Password wajib diisi' : null,
+                      validator: (v) => v == null || v.isEmpty
+                          ? 'Password wajib diisi'
+                          : null,
                     ),
                     if (_error != null) ...[
                       const SizedBox(height: 12),
@@ -121,19 +120,12 @@ class _LoginPageState extends State<LoginPage> {
                       child: ElevatedButton(
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFC51162),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(30),
+                          ),
                         ),
                         onPressed: _login,
                         child: const Text('Login'),
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'by. Tiara rahma Nisha',
-                      style: TextStyle(
-                        fontSize: 14,
-                        color: Color(0xFFFFB6C1), // Pink pastel
-                        fontStyle: FontStyle.italic,
                       ),
                     ),
                   ],

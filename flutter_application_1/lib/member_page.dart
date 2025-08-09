@@ -1,4 +1,3 @@
-
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -37,7 +36,10 @@ class _MemberPageState extends State<MemberPage> {
 
   Future<void> _saveMembers() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('members', json.encode(_members.map((e) => e.toMap()).toList()));
+    await prefs.setString(
+      'members',
+      json.encode(_members.map((e) => e.toMap()).toList()),
+    );
   }
 
   void _addOrEditMember() {
@@ -97,7 +99,10 @@ class _MemberPageState extends State<MemberPage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFFF80AB),
         elevation: 0,
-        title: const Text('Member Ayya Skincare', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+        title: const Text(
+          'Member Ayya Skincare',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+        ),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
         ),
@@ -112,14 +117,23 @@ class _MemberPageState extends State<MemberPage> {
               children: const [
                 Icon(Icons.people, color: Color(0xFFD50060), size: 28),
                 SizedBox(width: 8),
-                Text('Input Member Baru', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: Color(0xFFD50060))),
+                Text(
+                  'Input Member Baru',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                    color: Color(0xFFD50060),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 12),
             Card(
               color: Colors.white,
               elevation: 4,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: Column(
@@ -162,11 +176,18 @@ class _MemberPageState extends State<MemberPage> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFFD50060),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
                               elevation: 2,
                             ),
                             onPressed: _addOrEditMember,
-                            child: Text(_editIndex != null ? 'Update' : 'Tambah', style: const TextStyle(fontWeight: FontWeight.bold)),
+                            child: Text(
+                              _editIndex != null ? 'Update' : 'Tambah',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
                           ),
                         ),
                         if (_editIndex != null) ...[
@@ -174,14 +195,22 @@ class _MemberPageState extends State<MemberPage> {
                           Expanded(
                             child: OutlinedButton(
                               style: OutlinedButton.styleFrom(
-                                side: const BorderSide(color: Color(0xFFD50060), width: 2),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                side: const BorderSide(
+                                  color: Color(0xFFD50060),
+                                  width: 2,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
                               ),
                               onPressed: _resetForm,
-                              child: const Text('Batal', style: TextStyle(color: Color(0xFFD50060))),
+                              child: const Text(
+                                'Batal',
+                                style: TextStyle(color: Color(0xFFD50060)),
+                              ),
                             ),
                           ),
-                        ]
+                        ],
                       ],
                     ),
                   ],
@@ -189,18 +218,38 @@ class _MemberPageState extends State<MemberPage> {
               ),
             ),
             const SizedBox(height: 24),
-            const Text('Daftar Member', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFFD50060))),
+            const Text(
+              'Daftar Member',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+                color: Color(0xFFD50060),
+              ),
+            ),
             const SizedBox(height: 10),
             ...List.generate(_members.length, (index) {
               final member = _members[index];
               return Card(
                 color: Colors.pink[50],
                 elevation: 2,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: ListTile(
                   leading: const Icon(Icons.person, color: Color(0xFFD50060)),
-                  title: Text(member.nama, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFD50060)), maxLines: 1, overflow: TextOverflow.ellipsis),
-                  subtitle: Text('ID: ${member.id}\nNo HP: ${member.noHp}', style: const TextStyle(color: Color(0xFFAD1457))),
+                  title: Text(
+                    member.nama,
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFFD50060),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  subtitle: Text(
+                    'ID: ${member.id}\nNo HP: ${member.noHp}',
+                    style: const TextStyle(color: Color(0xFFAD1457)),
+                  ),
                   isThreeLine: true,
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,

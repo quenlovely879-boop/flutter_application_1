@@ -38,6 +38,14 @@ class _TransaksiPageState extends State<TransaksiPage> {
   String? _selectedMemberNoHp;
   List<Map<String, dynamic>> _riwayat = [];
 
+  @override
+  void initState() {
+    super.initState();
+    _loadKeranjang();
+    _loadMemberList();
+    _loadRiwayat();
+  }
+
   Future<void> _loadMemberList() async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     List<String>? data = prefs.getStringList('members');
@@ -82,15 +90,6 @@ class _TransaksiPageState extends State<TransaksiPage> {
       });
     }
   }
-
-  @override
-  void initState() {
-    super.initState();
-    _loadKeranjang();
-    _loadMemberList();
-    _loadRiwayat();
-  }
-  // ...existing code...
 
   Future<void> _saveRiwayat(Map<String, dynamic> nota) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();

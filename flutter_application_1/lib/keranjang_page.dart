@@ -10,7 +10,13 @@ class KeranjangItem {
   String qty;
   String? fotoPath;
 
-  KeranjangItem({required this.id, required this.nama, required this.harga, required this.qty, this.fotoPath});
+  KeranjangItem({
+    required this.id,
+    required this.nama,
+    required this.harga,
+    required this.qty,
+    this.fotoPath,
+  });
 
   Map<String, dynamic> toMap() {
     return {
@@ -54,7 +60,9 @@ class _KeranjangPageState extends State<KeranjangPage> {
     List<String>? data = prefs.getStringList('keranjang');
     if (data != null) {
       setState(() {
-        _keranjang = data.map((e) => KeranjangItem.fromMap(json.decode(e))).toList();
+        _keranjang = data
+            .map((e) => KeranjangItem.fromMap(json.decode(e)))
+            .toList();
       });
     }
   }
@@ -79,19 +87,24 @@ class _KeranjangPageState extends State<KeranjangPage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFFF80AB),
         elevation: 0,
-        title: const Text('Keranjang', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+        title: const Text(
+          'Keranjang',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+        ),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
         ),
       ),
       body: _keranjang.isEmpty
           ? const Center(
-              child: Text('Keranjang kosong',
-                  style: TextStyle(
-                    color: Color(0xFF2196F3),
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                  )),
+              child: Text(
+                'Keranjang kosong',
+                style: TextStyle(
+                  color: Color(0xFF2196F3),
+                  fontWeight: FontWeight.bold,
+                  fontSize: 18,
+                ),
+              ),
             )
           : Column(
               children: [
@@ -99,15 +112,21 @@ class _KeranjangPageState extends State<KeranjangPage> {
                   child: ListView.separated(
                     padding: const EdgeInsets.all(16),
                     itemCount: _keranjang.length,
-                    separatorBuilder: (context, i) => const SizedBox(height: 14),
+                    separatorBuilder: (context, i) =>
+                        const SizedBox(height: 14),
                     itemBuilder: (context, index) {
                       final item = _keranjang[index];
                       return Card(
                         color: Colors.pink[50],
                         elevation: 3,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                        ),
                         child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 18,
+                            vertical: 12,
+                          ),
                           leading: item.fotoPath != null
                               ? ClipRRect(
                                   borderRadius: BorderRadius.circular(12),
@@ -125,7 +144,10 @@ class _KeranjangPageState extends State<KeranjangPage> {
                                     color: Colors.pink[100],
                                     borderRadius: BorderRadius.circular(12),
                                   ),
-                                  child: const Icon(Icons.image, color: Color(0xFFC51162)),
+                                  child: const Icon(
+                                    Icons.image,
+                                    color: Color(0xFFC51162),
+                                  ),
                                 ),
                           title: Text(
                             item.nama,
@@ -146,7 +168,10 @@ class _KeranjangPageState extends State<KeranjangPage> {
                           ),
                           isThreeLine: true,
                           trailing: IconButton(
-                            icon: const Icon(Icons.delete, color: Colors.redAccent),
+                            icon: const Icon(
+                              Icons.delete,
+                              color: Colors.redAccent,
+                            ),
                             onPressed: () => _deleteItem(index),
                             tooltip: 'Hapus',
                           ),
@@ -163,9 +188,14 @@ class _KeranjangPageState extends State<KeranjangPage> {
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0xFFFF80AB),
                         foregroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
                         elevation: 2,
-                        textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                        textStyle: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 16,
+                        ),
                       ),
                       onPressed: () {
                         Navigator.pushNamed(context, '/transaksi');

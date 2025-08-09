@@ -33,7 +33,9 @@ class _ReportingPageState extends State<ReportingPage> {
     List<String>? data = prefs.getStringList('riwayat_transaksi');
     if (data != null) {
       setState(() {
-        _riwayat = data.map((e) => json.decode(e) as Map<String, dynamic>).toList();
+        _riwayat = data
+            .map((e) => json.decode(e) as Map<String, dynamic>)
+            .toList();
         _applyFilter();
       });
     }
@@ -47,7 +49,10 @@ class _ReportingPageState extends State<ReportingPage> {
         if (waktu.isEmpty) return false;
         final tgl = DateTime.tryParse(waktu);
         if (tgl == null) return false;
-        return tgl.isAfter(_selectedRange!.start.subtract(const Duration(days: 1))) && tgl.isBefore(_selectedRange!.end.add(const Duration(days: 1)));
+        return tgl.isAfter(
+              _selectedRange!.start.subtract(const Duration(days: 1)),
+            ) &&
+            tgl.isBefore(_selectedRange!.end.add(const Duration(days: 1)));
       }).toList();
     }
     _filtered = filtered;
@@ -65,12 +70,19 @@ class _ReportingPageState extends State<ReportingPage> {
           final nama = (nota['namaMember'] ?? '').toString().toLowerCase();
           final noHp = (nota['noHpMember'] ?? '').toString().toLowerCase();
           final waktu = (nota['waktu'] ?? '').toString().toLowerCase();
-          final barang = ((nota['barang'] as List?) ?? []).map((b) => (b['nama'] ?? '').toString().toLowerCase()).join(' ');
-          return member.contains(q) || nama.contains(q) || noHp.contains(q) || waktu.contains(q) || barang.contains(q);
+          final barang = ((nota['barang'] as List?) ?? [])
+              .map((b) => (b['nama'] ?? '').toString().toLowerCase())
+              .join(' ');
+          return member.contains(q) ||
+              nama.contains(q) ||
+              noHp.contains(q) ||
+              waktu.contains(q) ||
+              barang.contains(q);
         }).toList();
       }
     });
   }
+
   Future<void> _selectDateRange() async {
     DateTimeRange? picked = await showDateRangePicker(
       context: context,
@@ -93,7 +105,10 @@ class _ReportingPageState extends State<ReportingPage> {
     setState(() {
       _periode = val;
       if (_periode == 'Harian') {
-        _selectedRange = DateTimeRange(start: DateTime.now(), end: DateTime.now());
+        _selectedRange = DateTimeRange(
+          start: DateTime.now(),
+          end: DateTime.now(),
+        );
       } else if (_periode == 'Mingguan') {
         final now = DateTime.now();
         final start = now.subtract(Duration(days: now.weekday - 1));
@@ -119,7 +134,10 @@ class _ReportingPageState extends State<ReportingPage> {
     } else {
       nominal = 0;
     }
-    final str = nominal.toString().replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), '.');
+    final str = nominal.toString().replaceAll(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      '.',
+    );
     return 'Rp $str';
   }
 
@@ -134,10 +152,15 @@ class _ReportingPageState extends State<ReportingPage> {
     // Summary
     int totalTransaksi = _filtered.length;
     int totalBarang = 0;
-    int totalMember = _filtered.map((e) => e['idMember'] ?? '').where((id) => id.toString().isNotEmpty).toSet().length;
+    int totalMember = _filtered
+        .map((e) => e['idMember'] ?? '')
+        .where((id) => id.toString().isNotEmpty)
+        .toSet()
+        .length;
     int totalOmzet = 0;
     for (var nota in _filtered) {
-      totalOmzet += int.tryParse(nota['total'].toString().replaceAll('.', '')) ?? 0;
+      totalOmzet +=
+          int.tryParse(nota['total'].toString().replaceAll('.', '')) ?? 0;
       for (var item in (nota['barang'] as List)) {
         totalBarang += int.tryParse(item['qty'].toString()) ?? 0;
       }
@@ -145,28 +168,33 @@ class _ReportingPageState extends State<ReportingPage> {
     String periodeLabel = '';
     if (_selectedRange != null) {
       final df = DateFormat('dd MMM yyyy');
-      periodeLabel = '${df.format(_selectedRange!.start)} - ${df.format(_selectedRange!.end)}';
+      periodeLabel =
+          '${df.format(_selectedRange!.start)} - ${df.format(_selectedRange!.end)}';
     } else {
       periodeLabel = '-';
     }
     // Ambil semua tanggal transaksi unik dalam range
     final df = DateFormat('dd MMM yyyy');
-    final tanggalTransaksi = _filtered
-        .map((nota) => nota['waktu'])
-        .where((w) => w != null && w.toString().isNotEmpty)
-        .map((w) => DateTime.tryParse(w))
-        .where((tgl) => tgl != null)
-        .map((tgl) => df.format(tgl!))
-        .toSet()
-        .toList()
-      ..sort((a, b) => a.compareTo(b));
+    final tanggalTransaksi =
+        _filtered
+            .map((nota) => nota['waktu'])
+            .where((w) => w != null && w.toString().isNotEmpty)
+            .map((w) => DateTime.tryParse(w))
+            .where((tgl) => tgl != null)
+            .map((tgl) => df.format(tgl!))
+            .toSet()
+            .toList()
+          ..sort((a, b) => a.compareTo(b));
 
     return Scaffold(
       backgroundColor: const Color(0xFFFFF0F6),
       appBar: AppBar(
         backgroundColor: const Color(0xFFFF80AB),
         elevation: 0,
-        title: const Text('Reporting', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+        title: const Text(
+          'Reporting',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+        ),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
         ),
@@ -183,8 +211,14 @@ class _ReportingPageState extends State<ReportingPage> {
                     value: _periode,
                     items: const [
                       DropdownMenuItem(value: 'Harian', child: Text('Harian')),
-                      DropdownMenuItem(value: 'Mingguan', child: Text('Mingguan')),
-                      DropdownMenuItem(value: 'Bulanan', child: Text('Bulanan')),
+                      DropdownMenuItem(
+                        value: 'Mingguan',
+                        child: Text('Mingguan'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Bulanan',
+                        child: Text('Bulanan'),
+                      ),
                     ],
                     onChanged: _changePeriode,
                     decoration: const InputDecoration(
@@ -198,7 +232,9 @@ class _ReportingPageState extends State<ReportingPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFB2C7F7),
                     foregroundColor: Colors.white,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
                   ),
                   onPressed: _selectDateRange,
                   icon: const Icon(Icons.calendar_month),
@@ -207,13 +243,34 @@ class _ReportingPageState extends State<ReportingPage> {
               ],
             ),
             const SizedBox(height: 10),
-            Text('Periode: $periodeLabel', style: const TextStyle(color: Color(0xFF2196F3), fontWeight: FontWeight.bold)),
+            Text(
+              'Periode: $periodeLabel',
+              style: const TextStyle(
+                color: Color(0xFF2196F3),
+                fontWeight: FontWeight.bold,
+              ),
+            ),
             if (tanggalTransaksi.isNotEmpty) ...[
               const SizedBox(height: 8),
-              const Text('Tanggal ada transaksi:', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFD50060))),
+              const Text(
+                'Tanggal ada transaksi:',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFFD50060),
+                ),
+              ),
               Wrap(
                 spacing: 8,
-                children: tanggalTransaksi.map((tgl) => Chip(label: Text(tgl, style: const TextStyle(color: Color(0xFF2196F3))))).toList(),
+                children: tanggalTransaksi
+                    .map(
+                      (tgl) => Chip(
+                        label: Text(
+                          tgl,
+                          style: const TextStyle(color: Color(0xFF2196F3)),
+                        ),
+                      ),
+                    )
+                    .toList(),
               ),
             ],
             const SizedBox(height: 10),
@@ -228,15 +285,29 @@ class _ReportingPageState extends State<ReportingPage> {
                 Card(
                   color: Colors.white,
                   elevation: 2,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text('Transaksi', style: TextStyle(color: Color(0xFFD50060), fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Transaksi',
+                          style: TextStyle(
+                            color: Color(0xFFD50060),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         const SizedBox(height: 6),
-                        Text('$totalTransaksi', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+                        Text(
+                          '$totalTransaksi',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -244,15 +315,29 @@ class _ReportingPageState extends State<ReportingPage> {
                 Card(
                   color: Colors.white,
                   elevation: 2,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text('Barang Terjual', style: TextStyle(color: Color(0xFFD50060), fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Barang Terjual',
+                          style: TextStyle(
+                            color: Color(0xFFD50060),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         const SizedBox(height: 6),
-                        Text('$totalBarang', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+                        Text(
+                          '$totalBarang',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -260,15 +345,29 @@ class _ReportingPageState extends State<ReportingPage> {
                 Card(
                   color: Colors.white,
                   elevation: 2,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text('Member', style: TextStyle(color: Color(0xFFD50060), fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Member',
+                          style: TextStyle(
+                            color: Color(0xFFD50060),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         const SizedBox(height: 6),
-                        Text('$totalMember', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+                        Text(
+                          '$totalMember',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -276,15 +375,29 @@ class _ReportingPageState extends State<ReportingPage> {
                 Card(
                   color: Colors.white,
                   elevation: 2,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text('Omzet', style: TextStyle(color: Color(0xFFD50060), fontWeight: FontWeight.bold)),
+                        const Text(
+                          'Omzet',
+                          style: TextStyle(
+                            color: Color(0xFFD50060),
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
                         const SizedBox(height: 6),
-                        Text(formatRupiah(totalOmzet), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 20)),
+                        Text(
+                          formatRupiah(totalOmzet),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 20,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -303,27 +416,74 @@ class _ReportingPageState extends State<ReportingPage> {
             const SizedBox(height: 16),
             Expanded(
               child: _filtered.isEmpty
-                  ? const Center(child: Text('Tidak ada data', style: TextStyle(color: Color(0xFF2196F3), fontWeight: FontWeight.bold)))
+                  ? const Center(
+                      child: Text(
+                        'Tidak ada data',
+                        style: TextStyle(
+                          color: Color(0xFF2196F3),
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    )
                   : ListView.separated(
                       itemCount: _filtered.length,
-                      separatorBuilder: (context, i) => const SizedBox(height: 10),
+                      separatorBuilder: (context, i) =>
+                          const SizedBox(height: 10),
                       itemBuilder: (context, index) {
                         final nota = _filtered[index];
                         return Card(
                           color: Colors.pink[50],
                           elevation: 2,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
                           child: ListTile(
-                            title: Text('Total: ${formatRupiah(nota['total'])}', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFD50060))),
+                            title: Text(
+                              'Total: ${formatRupiah(nota['total'])}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFFD50060),
+                              ),
+                            ),
                             subtitle: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Text('Waktu: ${nota['waktu']?.toString().replaceFirst('T', ' ').substring(0, 19) ?? ''}', style: const TextStyle(color: Color(0xFF2196F3))),
+                                Text(
+                                  'Waktu: ${nota['waktu']?.toString().replaceFirst('T', ' ').substring(0, 19) ?? ''}',
+                                  style: const TextStyle(
+                                    color: Color(0xFF2196F3),
+                                  ),
+                                ),
                                 if ((nota['idMember'] ?? '').isNotEmpty)
-                                  Text('Member: ${nota['idMember']} | ${nota['namaMember'] ?? ''} | ${nota['noHpMember'] ?? ''}', style: const TextStyle(color: Color(0xFF2196F3))),
-                                Text('Metode: ${nota['metode']}', style: const TextStyle(color: Color(0xFF2196F3))),
-                                const Text('Barang:', style: TextStyle(color: Color(0xFFD50060), fontWeight: FontWeight.bold)),
-                                ...((nota['barang'] as List).map((item) => Text('- ${item['nama']} (x${item['qty']}) : ${formatRupiah(item['harga'])}', style: const TextStyle(color: Color(0xFF2196F3)))).toList()),
+                                  Text(
+                                    'Member: ${nota['idMember']} | ${nota['namaMember'] ?? ''} | ${nota['noHpMember'] ?? ''}',
+                                    style: const TextStyle(
+                                      color: Color(0xFF2196F3),
+                                    ),
+                                  ),
+                                Text(
+                                  'Metode: ${nota['metode']}',
+                                  style: const TextStyle(
+                                    color: Color(0xFF2196F3),
+                                  ),
+                                ),
+                                const Text(
+                                  'Barang:',
+                                  style: TextStyle(
+                                    color: Color(0xFFD50060),
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                ...((nota['barang'] as List)
+                                    .map(
+                                      (item) => Text(
+                                        '- ${item['nama']} (x${item['qty']}) : ${formatRupiah(item['harga'])}',
+                                        style: const TextStyle(
+                                          color: Color(0xFF2196F3),
+                                        ),
+                                      ),
+                                    )
+                                    .toList()),
                               ],
                             ),
                           ),

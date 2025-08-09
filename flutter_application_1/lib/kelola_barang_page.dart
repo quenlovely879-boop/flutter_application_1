@@ -13,7 +13,13 @@ class Barang {
   String qty;
   String? fotoPath;
 
-  Barang({required this.id, required this.nama, required this.harga, required this.qty, this.fotoPath});
+  Barang({
+    required this.id,
+    required this.nama,
+    required this.harga,
+    required this.qty,
+    this.fotoPath,
+  });
 
   Map<String, dynamic> toMap() {
     return {
@@ -55,18 +61,30 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
     } else {
       nominal = 0;
     }
-    final str = nominal.toString().replaceAll(RegExp(r'\B(?=(\d{3})+(?!\d))'), '.');
+    final str = nominal.toString().replaceAll(
+      RegExp(r'\B(?=(\d{3})+(?!\d))'),
+      '.',
+    );
     return 'Rp $str';
   }
+
   Future<void> _addToKeranjang(Barang barang) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
     List<String>? data = prefs.getStringList('keranjang');
-    List<Map<String, dynamic>> keranjang = data != null ? data.map((e) => json.decode(e) as Map<String, dynamic>).toList() : [];
+    List<Map<String, dynamic>> keranjang = data != null
+        ? data.map((e) => json.decode(e) as Map<String, dynamic>).toList()
+        : [];
     keranjang.add(barang.toMap());
-    await prefs.setStringList('keranjang', keranjang.map((e) => json.encode(e)).toList());
+    await prefs.setStringList(
+      'keranjang',
+      keranjang.map((e) => json.encode(e)).toList(),
+    );
     if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Barang masuk ke keranjang!')));
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(const SnackBar(content: Text('Barang masuk ke keranjang!')));
   }
+
   final _formKey = GlobalKey<FormState>();
   final TextEditingController _idController = TextEditingController();
   final TextEditingController _namaController = TextEditingController();
@@ -195,7 +213,10 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
       appBar: AppBar(
         backgroundColor: const Color(0xFFFF80AB),
         elevation: 0,
-        title: const Text('Ayya Skincare Shop', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22)),
+        title: const Text(
+          'Ayya Skincare Shop',
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 22),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.logout, color: Color(0xFFD50060)),
@@ -217,9 +238,18 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.inventory), label: 'Barang'),
           BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Member'),
-          BottomNavigationBarItem(icon: Icon(Icons.shopping_cart), label: 'Keranjang'),
-          BottomNavigationBarItem(icon: Icon(Icons.receipt_long), label: 'Transaksi'),
-          BottomNavigationBarItem(icon: Icon(Icons.bar_chart), label: 'Repoarting'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.shopping_cart),
+            label: 'Keranjang',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.receipt_long),
+            label: 'Transaksi',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.bar_chart),
+            label: 'Repoarting',
+          ),
           BottomNavigationBarItem(icon: Icon(Icons.build), label: 'Tools'),
         ],
       ),
@@ -233,14 +263,23 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
               children: [
                 Icon(Icons.inventory_2, color: Color(0xFFD50060), size: 28),
                 SizedBox(width: 8),
-                Text('Kelola Data Barang', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20, color: Color(0xFFD50060))),
+                Text(
+                  'Kelola Data Barang',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 20,
+                    color: Color(0xFFD50060),
+                  ),
+                ),
               ],
             ),
             const SizedBox(height: 16),
             Card(
               color: Colors.white,
               elevation: 4,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(18),
                 child: Form(
@@ -257,9 +296,13 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                                 labelText: 'ID Barang',
                                 filled: true,
                                 fillColor: const Color(0xFFFFF0F6),
-                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
                               ),
-                              validator: (v) => v == null || v.isEmpty ? 'ID wajib diisi' : null,
+                              validator: (v) => v == null || v.isEmpty
+                                  ? 'ID wajib diisi'
+                                  : null,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -270,9 +313,13 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                                 labelText: 'Nama Barang',
                                 filled: true,
                                 fillColor: const Color(0xFFFFF0F6),
-                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
                               ),
-                              validator: (v) => v == null || v.isEmpty ? 'Nama wajib diisi' : null,
+                              validator: (v) => v == null || v.isEmpty
+                                  ? 'Nama wajib diisi'
+                                  : null,
                             ),
                           ),
                         ],
@@ -287,10 +334,14 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                                 labelText: 'Harga',
                                 filled: true,
                                 fillColor: const Color(0xFFFFF0F6),
-                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
                               ),
                               keyboardType: TextInputType.number,
-                              validator: (v) => v == null || v.isEmpty ? 'Harga wajib diisi' : null,
+                              validator: (v) => v == null || v.isEmpty
+                                  ? 'Harga wajib diisi'
+                                  : null,
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -301,10 +352,14 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                                 labelText: 'Qty',
                                 filled: true,
                                 fillColor: const Color(0xFFFFF0F6),
-                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
                               ),
                               keyboardType: TextInputType.number,
-                              validator: (v) => v == null || v.isEmpty ? 'Qty wajib diisi' : null,
+                              validator: (v) => v == null || v.isEmpty
+                                  ? 'Qty wajib diisi'
+                                  : null,
                             ),
                           ),
                         ],
@@ -315,19 +370,35 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                           ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: const Color(0xFFFF80AB),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
                             ),
                             onPressed: _pickImage,
-                            icon: const Icon(Icons.image, color: Color(0xFFD50060)),
-                            label: const Text('Pilih Foto', style: TextStyle(color: Color(0xFFD50060))),
+                            icon: const Icon(
+                              Icons.image,
+                              color: Color(0xFFD50060),
+                            ),
+                            label: const Text(
+                              'Pilih Foto',
+                              style: TextStyle(color: Color(0xFFD50060)),
+                            ),
                           ),
                           const SizedBox(width: 12),
                           _image != null
                               ? ClipRRect(
                                   borderRadius: BorderRadius.circular(12),
-                                  child: Image.file(_image!, width: 48, height: 48, fit: BoxFit.cover),
+                                  child: Image.file(
+                                    _image!,
+                                    width: 48,
+                                    height: 48,
+                                    fit: BoxFit.cover,
+                                  ),
                                 )
-                              : const Text('Belum ada foto', style: TextStyle(color: Colors.grey)),
+                              : const Text(
+                                  'Belum ada foto',
+                                  style: TextStyle(color: Colors.grey),
+                                ),
                         ],
                       ),
                       const SizedBox(height: 16),
@@ -337,11 +408,20 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                             child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: const Color(0xFFD50060),
-                                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
                                 elevation: 2,
                               ),
                               onPressed: _addOrEditBarang,
-                              child: Text(_editIndex != null ? 'Update Barang' : 'Tambah Barang', style: const TextStyle(fontWeight: FontWeight.bold)),
+                              child: Text(
+                                _editIndex != null
+                                    ? 'Update Barang'
+                                    : 'Tambah Barang',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -349,11 +429,19 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                             Expanded(
                               child: OutlinedButton(
                                 style: OutlinedButton.styleFrom(
-                                  side: const BorderSide(color: Color(0xFFD50060), width: 2),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                                  side: const BorderSide(
+                                    color: Color(0xFFD50060),
+                                    width: 2,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
                                 ),
                                 onPressed: _resetForm,
-                                child: const Text('Batal', style: TextStyle(color: Color(0xFFD50060))),
+                                child: const Text(
+                                  'Batal',
+                                  style: TextStyle(color: Color(0xFFD50060)),
+                                ),
                               ),
                             ),
                         ],
@@ -364,28 +452,48 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
               ),
             ),
             const SizedBox(height: 24),
-            const Text('Daftar Barang', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Color(0xFFD50060))),
+            const Text(
+              'Daftar Barang',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 18,
+                color: Color(0xFFD50060),
+              ),
+            ),
             const SizedBox(height: 10),
             ...List.generate(_barangs.length, (index) {
               final barang = _barangs[index];
               return Card(
                 color: Colors.pink[50],
                 elevation: 2,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
                 child: ListTile(
                   leading: barang.fotoPath != null
                       ? ClipRRect(
                           borderRadius: BorderRadius.circular(8),
-                          child: Image.file(File(barang.fotoPath!), width: 40, height: 40, fit: BoxFit.cover),
+                          child: Image.file(
+                            File(barang.fotoPath!),
+                            width: 40,
+                            height: 40,
+                            fit: BoxFit.cover,
+                          ),
                         )
                       : const Icon(Icons.image, color: Color(0xFFD50060)),
                   title: Text(
                     barang.nama,
-                    style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFD50060)),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFFD50060),
+                    ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
-                  subtitle: Text('ID: ${barang.id}\nHarga: ${formatRupiah(barang.harga)}\nQty: ${barang.qty}', style: const TextStyle(color: Color(0xFFAD1457))),
+                  subtitle: Text(
+                    'ID: ${barang.id}\nHarga: ${formatRupiah(barang.harga)}\nQty: ${barang.qty}',
+                    style: const TextStyle(color: Color(0xFFAD1457)),
+                  ),
                   isThreeLine: true,
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -401,7 +509,10 @@ class _KelolaBarangPageState extends State<KelolaBarangPage> {
                         tooltip: 'Hapus',
                       ),
                       IconButton(
-                        icon: const Icon(Icons.add_shopping_cart, color: Color(0xFFD50060)),
+                        icon: const Icon(
+                          Icons.add_shopping_cart,
+                          color: Color(0xFFD50060),
+                        ),
                         onPressed: () => _addToKeranjang(barang),
                         tooltip: 'Tambah ke Keranjang',
                       ),

@@ -101,7 +101,9 @@ class _ToolsPageState extends State<ToolsPage> {
             Card(
               color: Colors.white,
               elevation: 4,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+              ),
               child: Padding(
                 padding: const EdgeInsets.all(20),
                 child: Column(
@@ -119,27 +121,36 @@ class _ToolsPageState extends State<ToolsPage> {
                     const SizedBox(height: 10),
                     Wrap(
                       spacing: 12,
-                      children: _colorOptions.map((c) => GestureDetector(
-                        onTap: () => setState(() => _color = c),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          width: 38,
-                          height: 38,
-                          decoration: BoxDecoration(
-                            color: c,
-                            border: Border.all(width: 3, color: _color == c ? const Color(0xFF4A90E2) : Colors.transparent),
-                            borderRadius: BorderRadius.circular(19),
-                            boxShadow: [
-                              if (_color == c)
-                                const BoxShadow(
-                                  color: Color(0xFFB2C7F7),
-                                  blurRadius: 8,
-                                  spreadRadius: 1,
+                      children: _colorOptions
+                          .map(
+                            (c) => GestureDetector(
+                              onTap: () => setState(() => _color = c),
+                              child: AnimatedContainer(
+                                duration: const Duration(milliseconds: 200),
+                                width: 38,
+                                height: 38,
+                                decoration: BoxDecoration(
+                                  color: c,
+                                  border: Border.all(
+                                    width: 3,
+                                    color: _color == c
+                                        ? const Color(0xFF4A90E2)
+                                        : Colors.transparent,
+                                  ),
+                                  borderRadius: BorderRadius.circular(19),
+                                  boxShadow: [
+                                    if (_color == c)
+                                      const BoxShadow(
+                                        color: Color(0xFFB2C7F7),
+                                        blurRadius: 8,
+                                        spreadRadius: 1,
+                                      ),
+                                  ],
                                 ),
-                            ],
-                          ),
-                        ),
-                      )).toList(),
+                              ),
+                            ),
+                          )
+                          .toList(),
                     ),
                     const SizedBox(height: 24),
                     const Text(
@@ -154,19 +165,30 @@ class _ToolsPageState extends State<ToolsPage> {
                     const SizedBox(height: 10),
                     DropdownButtonFormField<String>(
                       value: _fontFamily,
-                      items: _fontOptions.map((f) => DropdownMenuItem(
-                        value: f,
-                        child: Text(
-                          f.isEmpty ? 'Default' : f,
-                          style: const TextStyle(fontFamily: 'Montserrat'),
-                        ),
-                      )).toList(),
+                      items: _fontOptions
+                          .map(
+                            (f) => DropdownMenuItem(
+                              value: f,
+                              child: Text(
+                                f.isEmpty ? 'Default' : f,
+                                style: const TextStyle(
+                                  fontFamily: 'Montserrat',
+                                ),
+                              ),
+                            ),
+                          )
+                          .toList(),
                       onChanged: (v) => setState(() => _fontFamily = v),
                       decoration: InputDecoration(
                         filled: true,
                         fillColor: const Color(0xFFFFF6FB),
-                        border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-                        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 24),
@@ -186,8 +208,12 @@ class _ToolsPageState extends State<ToolsPage> {
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFB2C7F7),
                             foregroundColor: Colors.white,
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                            textStyle: const TextStyle(fontFamily: 'Montserrat'),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(16),
+                            ),
+                            textStyle: const TextStyle(
+                              fontFamily: 'Montserrat',
+                            ),
                           ),
                           onPressed: _pickLogo,
                           icon: const Icon(Icons.image),
@@ -197,9 +223,20 @@ class _ToolsPageState extends State<ToolsPage> {
                         _logo != null
                             ? ClipRRect(
                                 borderRadius: BorderRadius.circular(12),
-                                child: Image.file(_logo!, width: 60, height: 60, fit: BoxFit.cover),
+                                child: Image.file(
+                                  _logo!,
+                                  width: 60,
+                                  height: 60,
+                                  fit: BoxFit.cover,
+                                ),
                               )
-                            : const Text('Belum ada logo', style: TextStyle(fontFamily: 'Montserrat', color: Colors.grey)),
+                            : const Text(
+                                'Belum ada logo',
+                                style: TextStyle(
+                                  fontFamily: 'Montserrat',
+                                  color: Colors.grey,
+                                ),
+                              ),
                       ],
                     ),
                     const SizedBox(height: 32),
@@ -209,8 +246,14 @@ class _ToolsPageState extends State<ToolsPage> {
                         style: ElevatedButton.styleFrom(
                           backgroundColor: const Color(0xFFEC407A),
                           foregroundColor: Colors.white,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-                          textStyle: const TextStyle(fontFamily: 'Montserrat', fontWeight: FontWeight.bold, fontSize: 16),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          textStyle: const TextStyle(
+                            fontFamily: 'Montserrat',
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
                           elevation: 2,
                         ),
                         onPressed: _saveSettings,
